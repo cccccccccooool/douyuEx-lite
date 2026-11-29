@@ -20,8 +20,6 @@
 // @match			*://*.douyu.com/topic/*
 // @match        *://www.douyu.com/member/cp/getFansBadgeList
 // @match        *://passport.douyu.com/*
-// @match        *://msg.douyu.com/*
-// @match        *://yuba.douyu.com/*
 // @match        *://v.douyu.com/*
 // @match        *://cz.douyu.com/*
 // @require      https://registry.npmmirror.com/flv.js/1.6.2/files/dist/flv.min.js
@@ -106,7 +104,6 @@ function initPkg() {
   initPkg_ChatTools();
   initPkg_WeeklyPanel();
   initPkg_DanmakuCollect();
-  initPkg_RestoreYuba();
   initPkg_ChangeDanmakuLengthLimit();
   initPkg_CheckAnchorPocket();
   initPkg_LastLiveTime();

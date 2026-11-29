@@ -5,25 +5,9 @@ function initRouter(href) {
     // }
 
     // 路由转发
-    if (String(href).indexOf("yuba.douyu.com") !== -1) {
-        // 鱼吧
-        if (String(href).indexOf("?exRestore") !== -1) {
-            initPkg_RestoreYuba_restore();
-        } else if (String(href).indexOf("?exClean") !== -1) {
-            initRouter_CleanYuba();
-        } else {
-            initRouter_Yuba();
-        }
-    } else if (String(href).indexOf("passport.douyu.com") !== -1 && String(href).indexOf("exid=chun") !== -1) {
+    if (String(href).indexOf("passport.douyu.com") !== -1 && String(href).indexOf("exid=chun") !== -1) {
         // 账号
         initRouter_Passport();
-    } else if (String(href).indexOf("msg.douyu.com") !== -1) {
-        // 车队
-        if (href.indexOf("?exClean") !== -1) {
-            initRouter_CleanMsg();
-        } else {
-            initRouter_Motorcade();
-        }
     } else if (String(href).indexOf("v.douyu.com") !== -1) {
         // 视频
         if (String(href).indexOf("?exClean") !== -1) {
@@ -49,13 +33,6 @@ function initRouter(href) {
             }
             initRouter_DouyuRoom_Main();
         }
-    }
-}
-
-function initRouter_Motorcade() {
-    // 车队
-    if (getQueryString("exid") == "chun") {
-        signMotorcade_Sign();
     }
 }
 
@@ -102,11 +79,6 @@ function initPkgSpecial() {
 //     startWatchNovel();
 // }
 
-function initRouter_Yuba() {
-    document.domain = "douyu.com";
-    RestoreYuba_checkRedirect();
-}
-
 function initRouter_Passport() {
     let cmd = getStrMiddle(window.location.href, "cmd=", "&");
     let uid = getStrMiddle(window.location.href, "uid=", "&");
@@ -137,20 +109,6 @@ function initRouter_Passport() {
             break;
     }
     return;
-}
-
-function initRouter_CleanMsg() {
-    let domain = getStrMiddle(window.location.href, "domain=", "&");
-    cleanCookie(() => {
-        window.parent.postMessage("msgCleanOver", decodeURIComponent(domain));
-    });
-}
-
-function initRouter_CleanYuba() {
-    let domain = getStrMiddle(window.location.href, "domain=", "&");
-    cleanCookie(() => {
-        window.parent.postMessage("yubaCleanOver", decodeURIComponent(domain));
-    });
 }
 
 function initRouter_CleanVideo() {
