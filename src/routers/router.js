@@ -8,13 +8,6 @@ function initRouter(href) {
     if (String(href).indexOf("passport.douyu.com") !== -1 && String(href).indexOf("exid=chun") !== -1) {
         // 账号
         initRouter_Passport();
-    } else if (String(href).indexOf("v.douyu.com") !== -1) {
-        // 视频
-        if (String(href).indexOf("?exClean") !== -1) {
-            initRouter_CleanVideo();
-        } else if (String(href).indexOf("show/") !== -1) {
-            initRouter_Video();
-        }
     } else if (String(href).indexOf("cz.douyu.com") !== -1) {
         // 充值
         if (String(href).indexOf("?exClean") !== -1) {
@@ -111,29 +104,11 @@ function initRouter_Passport() {
     return;
 }
 
-function initRouter_CleanVideo() {
-    let domain = getStrMiddle(window.location.href, "domain=", "&");
-    cleanCookie(() => {
-        window.parent.postMessage("videoCleanOver", decodeURIComponent(domain));
-    });
-}
-
 function initRouter_CleanCz() {
     let domain = getStrMiddle(window.location.href, "domain=", "&");
     cleanCookie(() => {
         window.parent.postMessage("czCleanOver", decodeURIComponent(domain));
     });
-}
-
-function initRouter_Video() {
-    if (unsafeWindow.$DATA && "ROOM" in unsafeWindow.$DATA) {
-        // 在视频观看页面
-        initStyles();
-        initPkg_VideoTime();
-        initPkg_VideoTools_Camera_Video();
-        initPkg_DyVideoDownload();
-        initPkg_DyVideoBarrageLine();
-    }
 }
 
 function initRouter_FansBadgeList() {
