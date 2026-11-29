@@ -88,12 +88,10 @@ function initPkg() {
   initPkg_Shield();
   initPkg_BagInfo();
   initPkg_Update();
-  // initPkg_SyncJoy();
   initPkg_AutoAnchorStar();
   initPkg_Fkbuff();
   initPkg_Monitor();
   initPkg_Lottery();
-  // initPkg_MiniProgram();
   initPkg_PopupPlayer();
   initPkg_LiveTool();
   initPkg_VideoTools();
@@ -104,7 +102,6 @@ function initPkg() {
   // initPkg_FishFood();
   initPkg_Sign();
   initPkg_BarragePanel();
-  // initPkg_AdVideo();
   initPkg_AccountList();
   initPkg_ChatTools();
   initPkg_WeeklyPanel();

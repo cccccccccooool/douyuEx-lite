@@ -19,8 +19,6 @@ initPkg_LiveTool_Treasure();
 initPkg_LiveTool_BarrageSpeed();
 initPkg_LiveTool_RankList();
 initPkg_LiveTool_BarrageSendCheck();
-
-// initPkg_LiveTool_Bojiang_Handle();
 }
 function LiveTool_insertModal() {
 let a = document.createElement("div");

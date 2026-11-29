@@ -9,7 +9,6 @@ function ExpandTool_ClearBag_insertDom() {
     html += '<label>礼物ID：</label><input id="extool__clearbag_id" type="text" style="width:50px;text-align:center;margin-right:10px;" value="268" />';
     html += '<label>数量：</label><input id="extool__clearbag_cnt" type="text" style="width:30px;text-align:center;" value="1" />';
     html += '<input style="margin-left:10px;" type="button" id="extool__clearbag_sendbtn" value="送出" />';
-    // html += '<input style="width:60px;margin-left:10px;" type="button" id="extool__clearbag_clearbtn" value="清空背包" />';
     let a = document.createElement("div");
     a.className = "extool__clearbag";
     a.innerHTML = html;
@@ -41,15 +40,6 @@ function ExpandTool_ClearBag_insertFunc() {
         }
         showMessage("【背包送礼】执行完毕！", "success");
     });
-    // document.getElementById("extool__clearbag_clearbtn").addEventListener("click", function() {
-    //     if (confirm("确认清空？") != true) {
-    //         return;
-    //     }
-    //     showMessage("【清空背包】执行中...", "info");
-    //     getBagGifts(rid, (ret) => {
-    //         clearBagGifts(ret, rid);
-    //     })
-    // });
     document.getElementById("extool__clearbag_showid").addEventListener("click", function() {
         getBagGifts(rid, (ret) => {
             let chunkNum = ret.data.list.length;

@@ -20,24 +20,17 @@ function ExpandTool_RedPacket_Room_insertDom() {
 }
 function ExpandTool_RedPacket_Room_insertFunc() {
     document.getElementById("extool__redpacekt_room_start").addEventListener("click", function() {
-        verifyFans("5189167", 6).then(r => {
-            if (r == true) {
-                let ischecked = document.getElementById("extool__redpacekt_room_start").checked;
-                if (ischecked == true) {
-                    // 开始自动抢红包
-                    redpacket_room_timer = setInterval(() => {
-                        getRoomRedPacketsList(rid);
-                    }, 60000);
-                } else{
-                    // 停止自动抢红包
-                    clearInterval(redpacket_room_timer);
-                }
-                saveData_RedPacket_Room();
-            } else {
-                document.getElementById("extool__redpacekt_room_start").checked = false;
-                showMessage("本功能需拥有6级歆崽粉丝牌(5189167)才可使用", "error");
-            }
-        })
+        let ischecked = document.getElementById("extool__redpacekt_room_start").checked;
+        if (ischecked == true) {
+            // 开始自动抢红包
+            redpacket_room_timer = setInterval(() => {
+                getRoomRedPacketsList(rid);
+            }, 60000);
+        } else{
+            // 停止自动抢红包
+            clearInterval(redpacket_room_timer);
+        }
+        saveData_RedPacket_Room();
 	});
 
 }
@@ -116,17 +109,7 @@ function ExpandTool_RedPacket_Room_Set() {
 	if (ret != null) {
         let retJson = JSON.parse(ret);
         if (retJson.isGetRedPacket == true) {
-            verifyFans("5189167", 6).then(r => {
-                if (r == true) {
-                    document.getElementById("extool__redpacekt_room_start").click();
-                } else {
-                    let data = {
-                        isGetRedPacket: false
-                    }
-                    localStorage.setItem("ExSave_RedPacket_Room", JSON.stringify(data)); // 存储弹幕列表
-                    showMessage("本功能需拥有6级歆崽粉丝牌(5189167)才可使用", "error");
-                }
-            })
+            document.getElementById("extool__redpacekt_room_start").click();
         }
 	}
 }

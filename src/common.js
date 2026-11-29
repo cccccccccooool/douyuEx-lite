@@ -78,35 +78,6 @@ function formatSeconds2(value) {
 	return result;
 }
 
-async function verifyFans(room_id, level) {
-	return true; // 2020年12月22日18:28:18
-	let ret = false;
-	let doc = await fetch('https://www.douyu.com/member/cp/getFansBadgeList',{
-		method: 'GET',
-		mode: 'no-cors',
-		cache: 'default',
-		credentials: 'include',
-	}).then(res => {
-		return res.text();
-	}).catch(err => {
-		console.log("请求失败!", err);
-	})
-	doc = (new DOMParser()).parseFromString(doc, 'text/html');
-	let a = doc.getElementsByClassName("fans-badge-list")[0].lastElementChild;
-	let n = a.children.length;
-	for (let i = 0; i < n; i++) {
-		let rid = a.children[i].getAttribute("data-fans-room");
-		let rlv = a.children[i].getAttribute("data-fans-level");
-		if (rid == room_id && rlv >= level) {
-			ret = true;
-			break;
-		} else {
-			ret = false;
-		}
-	}
-	return ret;
-}
-
 function getStrMiddle(str, before, after) {
 	let m = str.match(new RegExp(before + '(.*?)' + after));
 	return m ? m[1] : false;
