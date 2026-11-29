@@ -116,7 +116,7 @@ class ExAudienceStatsController {
             <form method="dialog" class="audience-stats-dialog__heading"><strong>房间统计与本地记录</strong><button type="submit" aria-label="关闭">×</button></form>
             <section><h3>本次采集 · 斗鱼实时消息</h3><p data-stat="local-detail"></p><p data-stat="coverage"></p>
             <p class="audience-stats-note">仅统计本页收到的消息，不是全部观众或真实在线人数；礼物仅计广播，不推断收入。</p>
-            <label title="向 13.xiebin.best 查询当前房间聚合快照，不发送斗鱼 Cookie；仅覆盖已收录房间，接口可能调整。"><input type="checkbox" data-option="providerEnabled"> 熊掌今日数据</label>
+            <label title="向第三方数据源查询当前房间聚合快照，不发送斗鱼 Cookie；仅覆盖已收录房间，接口可能调整。"><input type="checkbox" data-option="providerEnabled"> 第三方数据接入</label>
             <p class="audience-stats-note">第三方聚合快照，可能过期或不全；每五分钟更新，可随时关闭。</p>
             <p data-stat="provider-status" role="status"></p><p data-stat="provider-detail"></p></section>
             <section><h3>本地弹幕记录</h3><label><input type="checkbox" data-option="historyEnabled"> 启用本地记录（仅本浏览器，七天、最多一万条）</label>

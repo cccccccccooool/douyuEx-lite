@@ -2,7 +2,7 @@
 /**
  * @typedef {Object} AudienceStatsSinkBatchItem
  * @property {1} schemaVersion
- * @property {"douyu-ws"|"xiongzhang"} source
+ * @property {"douyu-ws"|"provider"} source  当前实现值为 "xiongzhang"（历史数据契约值，仅内部标识，不展示给用户）
  * @property {{kind: "observation"|"provider-day", date: string|null, timeZone: "Asia/Shanghai", complete: false}} window
  * @property {number} observedAt Unix 毫秒，发送前必须降精度到分钟。
  * @property {{chatCount: number|null, chatUv: number|null, giftMessageCount: number|null,
