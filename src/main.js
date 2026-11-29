@@ -32,6 +32,7 @@
 // @grant        unsafeWindow
 // @connect      douyucdn.cn
 // @connect      douyu.com
+// @connect      13.xiebin.best
 // ==/UserScript==
 function init() {
   initPkg_Shield_RemoveRepeatedDanmaku_ScriptHook();
@@ -54,10 +55,10 @@ function initPkg() {
   initPkg_ExPanel();
   initPkg_RemoveAD();
   initPkg_Shield();
-  initPkg_AutoAnchorStar();
   initPkg_Lottery();
   initPkg_VideoTools();
   initPkg_ExpandTool();
+  initPkg_AudienceStats();
   initPkg_LiveTool();
   initPkg_Refresh();
   initPkg_FansContinue();

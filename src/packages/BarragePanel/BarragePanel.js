@@ -167,6 +167,7 @@ function setReplyBarrageButton(dom) {
 }
 
 function setBarrgePanelFunc(parentDom, id) {
+    audienceStatsBindUserPanel(parentDom, id);
     document.getElementById("barragePanel__reply").onclick = () => {
         let txt = document.getElementsByClassName("danmuContent-25f266")[0].innerText;
         const chatDom = document.getElementsByClassName("ChatSend-txt")[0];
