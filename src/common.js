@@ -1,5 +1,5 @@
 // 全局变量及公共函数
-var curVersion = "2026.06.03.01"; // 脚本版本号（由 Update 包迁入，build.js 依赖此行提取版本）
+var curVersion = "2026.08.29.01"; // 脚本版本号（由 Update 包迁入，build.js 依赖此行提取版本）
 var exTimer = 0; // 总时钟句柄
 var url = document.getElementsByTagName('html')[0].innerHTML;
 var urlLen = ("$ROOM.room_id =").length;
