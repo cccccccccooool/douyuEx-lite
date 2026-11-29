@@ -78,8 +78,6 @@ function initPkg() {
   initPkg_ExIcon();
   initPkg_ExPanel();
   initPkg_RealAudience();
-  initPkg_CopyRealLive();
-  initPkg_AudioLine();
   initPkg_RemoveAD();
   initPkg_Shield();
   initPkg_BagInfo();

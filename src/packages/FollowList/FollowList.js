@@ -66,7 +66,7 @@ async function setNewFollowList(panel) {
     for (let i = 0; i < followListItems.length; i++) {
         let cclick = new CClick(followListItems[i]);
         cclick.longClick(() => {
-            createNewVideo(videoPlayerArr.length, followListItems[i].getAttribute("rid"), "Douyu");
+            createNewVideo_iframe(videoPlayerArr.length, "https://www.douyu.com/" + followListItems[i].getAttribute("rid"));
             document.querySelector(".Follow .public-DropMenu").className = "public-DropMenu";
         });
         cclick.click(async (event) => {
