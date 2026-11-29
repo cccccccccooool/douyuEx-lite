@@ -107,8 +107,6 @@ function initPkg() {
   // initPkg_AdVideo();
   initPkg_AccountList();
   initPkg_ChatTools();
-  initPkg_MonthCost();
-  initPkg_RoomVip();
   initPkg_WeeklyPanel();
   initPkg_DanmakuCollect();
   initPkg_RestoreYuba();

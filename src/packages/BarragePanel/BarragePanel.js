@@ -60,7 +60,6 @@ function setBarragePanelCallBack() {
                             setReplyBarrageButton(barragePanelButton);
                             setSearchBarrageButton(barragePanelButton);
                             setBarragePanelButtonSplit(barragePanelButton);
-                            setMuteButton(barragePanelButton);
                             setBarrgePanelFunc(barragePanelButton, id);
                         }
                     }
@@ -83,7 +82,6 @@ function setBarragePanelCallBack() {
                         setReplyBarrageButton(barragePanelButton);
                         setSearchBarrageButton(barragePanelButton);
                         setBarragePanelButtonSplit(barragePanelButton);
-                        setMuteButton(barragePanelButton);
                         setBarrgePanelFunc(barragePanelButton, id);
                     }
                     barragePanel__replaceImageDanmakuInPanel();
@@ -175,36 +173,6 @@ function setBarragePanelButtonSplit(dom) {
     dom.appendChild(a);
 }
 
-function setMuteButton(dom) {
-    if (document.getElementById("barragePanel__mute") != null) {
-        return;
-    }
-    if (document.getElementsByClassName("barragePanel__muteTime").length > 0) {
-        return;
-    }
-    let a = document.createElement("div");
-    a.style = "display:flex;align-items:center;width:100%;gap:8px;";
-    a.innerHTML = `
-        <div class="button-7e1395" id="barragePanel__mute" style="z-index:5">禁言</div>
-        <div class="barragePanel__muteTime" style="z-index:5">
-            <select id="barragePanel__muteSelect" style='width:55px'>
-                <option value="1">1分钟</option>
-                <option value="10">10分钟</option>
-                <option value="30">30分钟</option>
-                <option value="60">1小时</option>
-                <option value="480">8小时</option>
-                <option value="1440">1天</option>
-                <option value="4320">3天</option>
-                <option value="10080">7天</option>
-                <option value="43200">30天</option>
-                <option value="259200">180天</option>
-                <option value="518400">360天</option>
-            </select>
-        </div>
-    `
-    dom.appendChild(a);
-}
-
 function setSearchBarrageButton(dom) {
     if (document.getElementById("barragePanel__search") != null) {
         return;
@@ -242,16 +210,6 @@ function setBarrgePanelFunc(parentDom, id) {
         chatDom.focus();
     };
 
-    document.getElementById("barragePanel__mute").onclick = async () => {
-        let value = document.getElementById("barragePanel__muteSelect").value || "1";
-        let ret = await addMuteUser(rid, id, value);
-        if (ret.msg == "添加成功") {
-            showMessage(`【禁言】${id}已被禁言${value}分钟`, "success");
-        } else {
-            showMessage(ret.msg, "error");
-        }
-    };
-    
     document.getElementById("barragePanel__search").onclick = async () => {
         let uid = await getUserUid(id);
         if (uid !== "") {
