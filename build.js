@@ -22,7 +22,7 @@ function handleFolder(folderPath, excludingFileName) {
 }
 
 function generateVersion() {
-  let version = fs.readFileSync("./src/packages/Update/Update.js", "utf8");
+  let version = fs.readFileSync("./src/common.js", "utf8");
   version = version.match(/var curVersion = "(.*?)"/)[1];
   fs.writeFileSync("./dist/douyuex_version.txt", version);
 }

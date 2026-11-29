@@ -5,15 +5,7 @@ function initRouter(href) {
     // }
 
     // 路由转发
-    if (String(href).indexOf("passport.douyu.com") !== -1 && String(href).indexOf("exid=chun") !== -1) {
-        // 账号
-        initRouter_Passport();
-    } else if (String(href).indexOf("cz.douyu.com") !== -1) {
-        // 充值
-        if (String(href).indexOf("?exClean") !== -1) {
-            initRouter_CleanCz();
-        }
-    } else if (String(href).indexOf("getFansBadgeList") !== -1) {
+    if (String(href).indexOf("getFansBadgeList") !== -1) {
         // 粉丝牌
         initRouter_FansBadgeList();
     } else {
@@ -71,45 +63,6 @@ function initPkgSpecial() {
 // function initRouter_Novel() {
 //     startWatchNovel();
 // }
-
-function initRouter_Passport() {
-    let cmd = getStrMiddle(window.location.href, "cmd=", "&");
-    let uid = getStrMiddle(window.location.href, "uid=", "&");
-    let domain = getStrMiddle(window.location.href, "domain=", "&");
-    if (cmd !== "clean") {
-        addAccountPassport(uid);
-    }
-    switch (cmd) {
-        case "clean":
-            // 清空cookie，用于重新登录
-            cleanCookie(() => {
-                window.parent.postMessage("cleanOver", decodeURIComponent(domain));
-            });
-            break;
-        case "switch":
-            // 切换用户
-            switchAccountPassport(uid, () => {
-                window.parent.postMessage("switchOver", decodeURIComponent(domain));
-            });
-            break;
-        case "delete":
-            // 删除用户
-            deleteAccountPassport(uid, () => {
-                window.parent.postMessage("deleteOver", decodeURIComponent(domain));
-            });
-            break;
-        default:
-            break;
-    }
-    return;
-}
-
-function initRouter_CleanCz() {
-    let domain = getStrMiddle(window.location.href, "domain=", "&");
-    cleanCookie(() => {
-        window.parent.postMessage("czCleanOver", decodeURIComponent(domain));
-    });
-}
 
 function initRouter_FansBadgeList() {
     initPkg_FansBadgeList();

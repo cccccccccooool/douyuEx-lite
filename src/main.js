@@ -19,8 +19,6 @@
 // @match			*://*.douyu.com/beta/*
 // @match			*://*.douyu.com/topic/*
 // @match        *://www.douyu.com/member/cp/getFansBadgeList
-// @match        *://passport.douyu.com/*
-// @match        *://cz.douyu.com/*
 // @require      https://registry.npmmirror.com/flv.js/1.6.2/files/dist/flv.min.js
 // @require      https://fastly.jsdelivr.net/npm/svgaplayerweb@2.3.1/build/svga.min.js
 // @require      https://registry.npmmirror.com/gif.js/0.2.0/files/dist/gif.js
@@ -32,19 +30,13 @@
 // @grant        GM_getValue
 // @grant        GM_listValues
 // @grant        GM_deleteValue
-// @grant        GM_cookie
 // @grant        GM_registerMenuCommand
 // @grant        unsafeWindow
 // @connect      douyucdn.cn
 // @connect      douyu.com
-// @connect      122.51.5.63
 // @connect      qq.com
-// @connect      douyuex.com
-// @connect      bojianger.com
-// @connect      greasyfork.org
 // @connect      bilibili.com
 // @connect      huya.com
-// @connect      jsdelivr.net
 // @connect      shadiao.app
 // @connect      shadiao.pro
 // @connect      fz996.com
@@ -59,7 +51,6 @@ function init() {
   initPkg_Night_Set_Fast();
   initResponseHook();
   initPkg_ShowDanmaku();
-  Update_checkVersion();
   initKillP2P();
   initFullScreen();
   initHighestVideoQuality();
@@ -67,7 +58,6 @@ function init() {
   removeAD();
   initPkg_Statistics();
   initPkg_Console();
-  initPkg_Menu();
   initPkg_Reset();
   initPkg_FollowList();
 }
@@ -80,7 +70,6 @@ function initPkg() {
   initPkg_RemoveAD();
   initPkg_Shield();
   initPkg_BagInfo();
-  initPkg_Update();
   initPkg_AutoAnchorStar();
   initPkg_Fkbuff();
   initPkg_Monitor();
@@ -94,7 +83,6 @@ function initPkg() {
   // initPkg_FishFood();
   initPkg_Sign();
   initPkg_BarragePanel();
-  initPkg_AccountList();
   initPkg_ChatTools();
   initPkg_WeeklyPanel();
   initPkg_DanmakuCollect();
