@@ -167,7 +167,7 @@ class ExAudienceStatsController {
         const provider = this.provider.view(now);
         const retry = provider.error ? "；约 " + Math.max(1, Math.ceil((provider.nextFetchAt - now) / 60000)) + " 分钟后重试" : "";
         this.setText("provider-status", !provider.enabled ? "未启用第三方数据源" : provider.pending ? "正在获取快照…" : provider.error ? provider.error + retry : "每五分钟更新；快照不保证完整覆盖");
-        this.realRow.render(provider);
+        this.realRow.render(provider, this.model.roomId);
         this.setText("provider-detail", this.realRow.detail);
         if (!this.dialog) return;
         this.dialog.classList.toggle("audience-stats-dialog--dark", typeof currentMode !== "undefined" && currentMode === 1);
