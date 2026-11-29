@@ -1,6 +1,13 @@
 let video_num = 0;
-const refreshVideoFullscreenGiftBarOriginalDisplay = new WeakMap();
+// Real room DOM (T15): both gift/activity and wealth/backpack rows share this container.
+const refreshVideoGiftBarSelector = '#js-player-toolbar > .PlayerToolbar, [class^="toolbar__"] > .PlayerToolbar';
+const refreshVideoGiftBarOriginalDisplay = new Map();
+let refreshVideoGiftBarHidden = null;
+let refreshVideoGiftBarObserver = null;
+let refreshVideoGiftBarTimer = null;
+let refreshVideoGiftBarLifecycleBound = false;
 function initPkg_Refresh_Video() {
+    refresh_Video_startGiftBar();
     let timer = setInterval(() => {
         const controlbar = getValidDom([".right-e7ea5d", ".right-17e251"]);
         if (controlbar) {
@@ -55,10 +62,8 @@ function initPkg_Refresh_Video_Func() {
                 changeToolBarZIndex();
             }
         }
-        refresh_Video_applyFullscreenGiftBar();
+        refresh_Video_applyGiftBar();
     });
-    document.addEventListener("fullscreenchange", refresh_Video_applyFullscreenGiftBar);
-    document.addEventListener("webkitfullscreenchange", refresh_Video_applyFullscreenGiftBar);
 
 
     function changeToolBarZIndex() {
@@ -81,7 +86,7 @@ function initPkg_Refresh_Video_Func() {
         }
         const isBeta = !!document.getElementsByClassName("live-next-body")[0];
         if (isBeta) dom_player_toolbar.parentElement.style = "z-index:20";
-        refresh_Video_applyFullscreenGiftBar();
+        refresh_Video_applyGiftBar();
     }
 
     let dom = getValidDom([".layout-Player-video", ".stream__T55I3"]);
@@ -144,7 +149,8 @@ function initPkg_Refresh_Video_Func() {
         let dom_refresh3 = document.getElementById("refresh-video3");
         if (!dom_toolbar || !dom_video || !dom_refresh) return;
 
-        if (dom_toolbar.style.visibility == "hidden") {
+        refreshVideoGiftBarHidden = !refresh_Video_getStatus();
+        if (!refreshVideoGiftBarHidden) {
             dom_toolbar.style.visibility = "visible";
             if (typeof ExPanel_onGiftBarShow === "function") {
                 ExPanel_onGiftBarShow();
@@ -190,7 +196,7 @@ function initPkg_Refresh_Video_Func() {
             }
             refresh_Video_setStyle();
         }
-        refresh_Video_applyFullscreenGiftBar();
+        refresh_Video_applyGiftBar();
         changeToolBarZIndex();
         saveData_Refresh();
         resizeWindow();
@@ -222,55 +228,86 @@ function updateRefreshSwitchUI(isSimpleMode) {
     }
 }
 
-function refresh_Video_applyFullscreenGiftBar() {
-    const dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
-    const isHidden = !!dom_toolbar && dom_toolbar.style.visibility === "hidden";
-    let giftBar;
-    try {
-        giftBar = document.evaluate(
-            "/html/body/main/div[2]/div[2]/div[4]/div[2]/div[1]/div/div[3]/div/div",
-            document,
-            null,
-            XPathResult.FIRST_ORDERED_NODE_TYPE,
-            null
-        ).singleNodeValue;
-    } catch (error) {
-        return;
-    }
-    if (!giftBar) return;
-    let styleChanged = false;
+function refresh_Video_restoreGiftBar(node, original) {
+    if (original.value) node.style.setProperty("display", original.value, original.priority);
+    else node.style.removeProperty("display");
+    refreshVideoGiftBarOriginalDisplay.delete(node);
+}
 
-    const originalDisplay = refreshVideoFullscreenGiftBarOriginalDisplay.get(giftBar);
-    if (isHidden) {
-        if (!originalDisplay) {
-            refreshVideoFullscreenGiftBarOriginalDisplay.set(giftBar, {
-                value: giftBar.style.getPropertyValue("display"),
-                priority: giftBar.style.getPropertyPriority("display"),
+function refresh_Video_applyGiftBar() {
+    const hidden = refresh_Video_getStatus();
+    let changed = false;
+    // Restore detached/replaced nodes too, then release strong references.
+    refreshVideoGiftBarOriginalDisplay.forEach((original, node) => {
+        if (!hidden || !node.isConnected || !node.matches(refreshVideoGiftBarSelector)) {
+            refresh_Video_restoreGiftBar(node, original);
+            changed = true;
+        }
+    });
+    if (hidden) document.querySelectorAll(refreshVideoGiftBarSelector).forEach(node => {
+        if (!refreshVideoGiftBarOriginalDisplay.has(node)) {
+            refreshVideoGiftBarOriginalDisplay.set(node, {
+                value: node.style.getPropertyValue("display"),
+                priority: node.style.getPropertyPriority("display"),
             });
         }
-        if (giftBar.style.getPropertyValue("display") !== "none" || giftBar.style.getPropertyPriority("display") !== "important") {
-            giftBar.style.setProperty("display", "none", "important");
-            styleChanged = true;
+        if (node.style.getPropertyValue("display") !== "none" || node.style.getPropertyPriority("display") !== "important") {
+            node.style.setProperty("display", "none", "important");
+            changed = true;
         }
-    } else if (originalDisplay) {
-        if (originalDisplay.value) {
-            giftBar.style.setProperty("display", originalDisplay.value, originalDisplay.priority);
-        } else {
-            giftBar.style.removeProperty("display");
-        }
-        refreshVideoFullscreenGiftBarOriginalDisplay.delete(giftBar);
-        styleChanged = true;
+    });
+    if (changed) resizeWindow();
+}
+
+function refresh_Video_stopGiftBar() {
+    if (refreshVideoGiftBarObserver) refreshVideoGiftBarObserver.disconnect();
+    refreshVideoGiftBarObserver = null;
+    if (refreshVideoGiftBarTimer !== null) clearTimeout(refreshVideoGiftBarTimer);
+    refreshVideoGiftBarTimer = null;
+    refreshVideoGiftBarOriginalDisplay.forEach((original, node) => refresh_Video_restoreGiftBar(node, original));
+}
+
+function refresh_Video_startGiftBar() {
+    refresh_Video_stopGiftBar();
+    // Keep the existing saved schema and the chosen state across SPA node replacement.
+    refresh_Video_getStatus();
+    const schedule = () => {
+        if (refreshVideoGiftBarTimer !== null) return;
+        refreshVideoGiftBarTimer = setTimeout(() => {
+            refreshVideoGiftBarTimer = null;
+            refresh_Video_applyGiftBar();
+        }, 80);
+    };
+    refreshVideoGiftBarObserver = new MutationObserver(records => {
+        const relevant = records.some(record => {
+            if (record.type === "attributes") {
+                return record.target.matches?.('.PlayerToolbar, #js-player-toolbar, [class^="toolbar__"]');
+            }
+            return [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1 &&
+                (node.matches(refreshVideoGiftBarSelector) || node.querySelector(refreshVideoGiftBarSelector)));
+        });
+        if (relevant) schedule();
+    });
+    refreshVideoGiftBarObserver.observe(document.documentElement, {
+        childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "id"],
+    });
+    if (!refreshVideoGiftBarLifecycleBound) {
+        refreshVideoGiftBarLifecycleBound = true;
+        window.addEventListener("pagehide", refresh_Video_stopGiftBar);
+        window.addEventListener("pageshow", event => { if (event.persisted) refresh_Video_startGiftBar(); });
     }
-    if (styleChanged) resizeWindow();
+    refresh_Video_applyGiftBar();
 }
 
 function refresh_Video_getStatus() {
-    let dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
-    if (dom_toolbar.style.visibility == "hidden") {
-        return true;
-    } else {
-        return false;
+    if (refreshVideoGiftBarHidden === null) {
+        try {
+            refreshVideoGiftBarHidden = JSON.parse(localStorage.getItem("ExSave_Refresh"))?.video?.status === true;
+        } catch (error) {
+            refreshVideoGiftBarHidden = false;
+        }
     }
+    return refreshVideoGiftBarHidden;
 }
 // FullPageFollowGuide
 function initPkg_Refresh_Video_Set() {
@@ -286,8 +323,9 @@ function initPkg_Refresh_Video_Set() {
             let dom_refresh = document.getElementById("refresh-video");
             let dom_refresh3 = document.getElementById("refresh-video3");
             let dom_player_toolbar = document.getElementById("js-player-toolbar");
+            if (!dom_toolbar || !dom_video || !dom_refresh || !dom_player_toolbar) return;
             dom_toolbar.style.visibility = "hidden";
-            refresh_Video_applyFullscreenGiftBar();
+            refresh_Video_applyGiftBar();
             dom_video.style = "bottom:0;z-index:25";
             dom_player_toolbar.style = "z-index:30";
             let ret = localStorage.getItem("ExSave_FullScreen");
