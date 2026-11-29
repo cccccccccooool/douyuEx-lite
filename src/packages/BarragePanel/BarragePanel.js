@@ -24,15 +24,6 @@ function barragePanel__withGuard(fn) {
     }
 }
 
-function barragePanel__replaceImageDanmakuInPanel() {
-    const contentDom = document.getElementsByClassName("danmuContent-25f266")[0];
-    if (!contentDom) return;
-    const oldText = contentDom.innerHTML;
-    if (!oldText.includes(`[DouyuEx图片`)) return;
-    const newText = oldText.replace(/\[DouyuEx图片(.*?)\]/g, (match, str) => getImageDanmakuHtml(str));
-    if (newText !== oldText) contentDom.innerHTML = newText;
-}
-
 function setBarragePanelCallBack() {
     let a = new DomHook("#Ex_BarragePanel", true, (m) => {
         barragePanel__withGuard(() => {
@@ -84,18 +75,10 @@ function setBarragePanelCallBack() {
                         setBarragePanelButtonSplit(barragePanelButton);
                         setBarrgePanelFunc(barragePanelButton, id);
                     }
-                    barragePanel__replaceImageDanmakuInPanel();
                 }
             }
         });
     });
-
-    new DomHook("#Ex_BarragePanel", false, (m) => {
-        barragePanel__withGuard(() => {
-            barragePanel__replaceImageDanmakuInPanel();
-        });
-    })
-    
 }
 
 function getUserFansMedal(userName) {

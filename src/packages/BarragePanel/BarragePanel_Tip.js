@@ -40,13 +40,6 @@ function renderBarragePanelTip() {
 function setBarragePanelTipFunc() {
     document.getElementById("barrage-panel-tip__+1").onclick = () => {
         const dom = document.getElementById("comment-higher-container");
-        if (dom.getElementsByClassName("ex-image-danmaku").length > 0) {
-            const textDom = dom.getElementsByClassName("text-879f3e")[0];
-            sendBarrage(textDom.innerHTML.replace(/<a[^>]*><img\s+(?:.*?\s+)?src="(.*?)"[^>]*?\/?><\/a>/g, (match, src) => {
-                return getImageDanmakuFromImgSrc(src);
-            }));
-        } else {
-            sendBarrage(dom.innerText);
-        }
+        sendBarrage(dom.innerText);
     }
 }
