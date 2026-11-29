@@ -48,7 +48,6 @@ function init() {
   initHighestVideoQuality();
   initPkg_NoLogin();
   removeAD();
-  initPkg_Console();
   initPkg_Reset();
   initPkg_FollowList();
 }
