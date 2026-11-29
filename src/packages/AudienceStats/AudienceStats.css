@@ -40,7 +40,9 @@
 .audience-stats-dialog section { margin-top: 14px; padding-top: 10px; border-top: 1px solid #8884; }
 .audience-stats-dialog h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: inherit; }
 .audience-stats-dialog p { margin: 5px 0; white-space: normal; overflow-wrap: anywhere; }
+.audience-stats label,
 .audience-stats-dialog label { display: inline-flex; align-items: center; gap: 5px; }
+.audience-stats input[type="checkbox"],
 .audience-stats-dialog input[type="checkbox"] { appearance: auto; width: auto; height: auto; }
 .audience-stats-dialog input[type="search"] { width: 170px; padding: 2px 6px; border: 1px solid #8886; border-radius: 3px; color: inherit; background: transparent; }
 .audience-stats-note { opacity: .75; font-size: 12px; }

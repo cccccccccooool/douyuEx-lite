@@ -1,0 +1,14 @@
+/* RealAudience 原有横栏：图标 + 数字，右侧日期替代旧的已播时长。 */
+.real-audience {
+    display: flex;
+    padding: 0 7px;
+    line-height: 33px;
+    color: rgb(153, 153, 153);
+}
+.real-audience__values { flex: 1; white-space: nowrap; }
+.real-audience__metric { display: inline-block; margin-right: 3px; }
+#real-audience__total,
+#real-audience__barrage,
+#real-audience__money_yc,
+#real-audience__noble { margin-left: 2px; }
+#real-audience__time { white-space: nowrap; display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }

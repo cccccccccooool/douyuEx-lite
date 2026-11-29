@@ -33,7 +33,7 @@ function audienceStatsSettings(value) {
     const data = value && typeof value === "object" && value.schemaVersion === 1 ? value : {};
     return {
         schemaVersion: 1,
-        providerEnabled: data.providerEnabled === true,
+        providerEnabled: data.providerEnabled !== false,
         historyEnabled: data.historyEnabled === true
     };
 }

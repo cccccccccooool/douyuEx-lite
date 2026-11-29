@@ -42,12 +42,14 @@ function audienceStatsBindUserPanel(parent, nickname) {
 }
 
 class ExAudienceStatsController {
-    constructor(roomId) {
+    constructor(roomId, sink = audienceStatsNullSink()) {
         this.model = new ExAudienceStatsModel(roomId);
         this.provider = new ExAudienceStatsProvider();
         this.history = new ExAudienceStatsHistory();
+        this.sink = sink;
         this.settings = this.readSettings();
         this.root = null;
+        this.realRow = new ExAudienceStatsRealRow();
         this.dialog = null;
         this.queryGeneration = 0;
         this.destroyed = false;
@@ -55,7 +57,7 @@ class ExAudienceStatsController {
         this.applySettings();
         this.render();
         this.timer = setInterval(() => { this.render(); void this.provider.tick(); }, 1000);
-        this.flushTimer = setInterval(() => { void this.history.flush(); }, 5000);
+        this.flushTimer = setInterval(() => { void this.history.flush(); void this.sink.flush(); }, 5000);
         this.onStorage = event => {
             if (event.key !== "ExSave_AudienceStats") return;
             this.settings = this.readSettings();
@@ -99,7 +101,7 @@ class ExAudienceStatsController {
             if (!host) return;
             this.root = document.createElement("div");
             this.root.className = "audience-stats";
-            this.root.innerHTML = '<span data-stat="local"></span><span data-stat="nobles"></span><button type="button">统计与记录</button>';
+            this.root.innerHTML = `<button type="button" title="统计与记录" aria-label="统计与记录">统计</button>`;
             this.root.querySelector("button").onclick = () => this.open();
             host.appendChild(this.root);
         }
@@ -113,23 +115,15 @@ class ExAudienceStatsController {
         dialog.innerHTML = `
             <form method="dialog" class="audience-stats-dialog__heading"><strong>房间统计与本地记录</strong><button type="submit" aria-label="关闭">×</button></form>
             <section><h3>本次采集 · 斗鱼实时消息</h3><p data-stat="local-detail"></p><p data-stat="coverage"></p>
-            <p class="audience-stats-note">仅统计本页收到的消息，不是全部观众或真实在线人数；礼物仅计广播，不推断收入。</p></section>
-            <section><label><input type="checkbox" data-option="providerEnabled"> 启用熊掌今日数据（实验性，默认关闭）</label>
-            <p class="audience-stats-note">启用后向 13.xiebin.best 查询当前房间聚合快照，不发送斗鱼 Cookie。仅覆盖已收录房间；接口可能调整。</p>
-            <p data-stat="provider-status"></p><p data-stat="provider-data"></p></section>
-            <section><h3>本地弹幕记录</h3><label><input type="checkbox" data-option="historyEnabled"> 跨刷新保存记录（仅本浏览器，七天、最多一万条）</label>
+            <p class="audience-stats-note">仅统计本页收到的消息，不是全部观众或真实在线人数；礼物仅计广播，不推断收入。</p>
+            <label title="向 13.xiebin.best 查询当前房间聚合快照，不发送斗鱼 Cookie；仅覆盖已收录房间，接口可能调整。"><input type="checkbox" data-option="providerEnabled"> 熊掌今日数据</label>
+            <p class="audience-stats-note">第三方聚合快照，可能过期或不全；每五分钟更新，可随时关闭。</p>
+            <p data-stat="provider-status" role="status"></p><p data-stat="provider-detail"></p></section>
+            <section><h3>本地弹幕记录</h3><label><input type="checkbox" data-option="historyEnabled"> 启用本地记录（仅本浏览器，七天、最多一万条）</label>
             <p class="audience-stats-note">默认只缓存本页最近 500 条。关闭保存不会删除已有记录；无法补回未采集或外站停服前的历史。</p>
             <div class="audience-stats-actions"><label>水友 UID <input type="search" inputmode="numeric" data-stat="uid" placeholder="留空查本房间"></label><button type="button" data-action="query">查询</button><button type="button" data-action="clear">清空记录</button></div>
             <p data-stat="history-status" role="status"></p><p data-stat="storage-status" role="status"></p><ol data-stat="records"></ol></section>`;
-        dialog.querySelectorAll("[data-option]").forEach(input => {
-            input.onchange = () => {
-                this.settings[input.dataset.option] = input.checked;
-                this.saveSettings();
-                if (input.dataset.option === "historyEnabled" && input.checked) {
-                    void this.history.prune().catch(error => { this.history.error = error.message; });
-                }
-            };
-        });
+        this.bindOptions(dialog);
         dialog.querySelector('[data-action="query"]').onclick = () => { void this.queryRecords(); };
         dialog.querySelector('[data-stat="uid"]').onkeydown = event => {
             if (event.key === "Enter") { event.preventDefault(); void this.queryRecords(); }
@@ -139,9 +133,23 @@ class ExAudienceStatsController {
         this.dialog = dialog;
     }
 
+    bindOptions(parent) {
+        parent.querySelectorAll("[data-option]").forEach(input => {
+            input.onchange = () => {
+                this.settings[input.dataset.option] = input.checked;
+                this.saveSettings();
+                if (input.dataset.option === "historyEnabled" && input.checked) {
+                    void this.history.prune().catch(error => { this.history.error = error.message; });
+                }
+            };
+        });
+    }
+
     setText(name, value) {
-        const node = this.dialog && this.dialog.querySelector('[data-stat="' + name + '"]');
-        if (node) node.textContent = value;
+        [this.root, this.dialog].filter(Boolean).forEach(parent => {
+            const node = parent.querySelector('[data-stat="' + name + '"]');
+            if (node) node.textContent = value;
+        });
     }
 
     render() {
@@ -153,20 +161,18 @@ class ExAudienceStatsController {
         const count = value => value === null ? "—" : String(value);
         const prefix = local.usersTruncated ? "≥" : "";
         const localText = local.observationStartedAt === null ? "本次采集：等待连接" : "本次采集：" + local.chatCount + " 条 / " + prefix + local.chatUv + " 人";
-        if (this.root) {
-            this.root.querySelector('[data-stat="local"]').textContent = localText + "（" + (states[local.connectionState] || "未知") + "）";
-            this.root.querySelector('[data-stat="nobles"]').textContent = "当前贵宾：" + count(local.currentNobles);
-        }
+        [this.root, this.dialog].filter(Boolean).forEach(parent => {
+            parent.querySelectorAll("[data-option]").forEach(input => { input.checked = this.settings[input.dataset.option]; });
+        });
+        const provider = this.provider.view(now);
+        const retry = provider.error ? "；约 " + Math.max(1, Math.ceil((provider.nextFetchAt - now) / 60000)) + " 分钟后重试" : "";
+        this.setText("provider-status", !provider.enabled ? "未启用第三方数据源" : provider.pending ? "正在获取快照…" : provider.error ? provider.error + retry : "每五分钟更新；快照不保证完整覆盖");
+        this.realRow.render(provider);
+        this.setText("provider-detail", this.realRow.detail);
         if (!this.dialog) return;
         this.dialog.classList.toggle("audience-stats-dialog--dark", typeof currentMode !== "undefined" && currentMode === 1);
         this.setText("local-detail", localText + "；礼物消息 " + local.giftMessageCount + " 条 / " + prefix + local.giftUv + " 位送礼用户；当前贵宾 " + count(local.currentNobles));
         this.setText("coverage", "房间 " + local.roomId + " · " + (states[local.connectionState] || "未知") + (local.observationStartedAt === null ? "" : " · 开始于 " + new Date(local.observationStartedAt).toLocaleString()) + " · 采集中断 " + local.interruptions + " 次");
-        this.dialog.querySelectorAll("[data-option]").forEach(input => { input.checked = this.settings[input.dataset.option]; });
-        const provider = this.provider.view(now);
-        const retry = provider.error ? "；约 " + Math.max(1, Math.ceil((provider.nextFetchAt - now) / 60000)) + " 分钟后重试" : "";
-        this.setText("provider-status", !provider.enabled ? "未启用第三方数据源" : provider.pending ? "正在获取快照…" : provider.error ? provider.error + retry : "每五分钟更新；快照不保证完整覆盖");
-        const snapshot = provider.snapshot;
-        this.setText("provider-data", !snapshot ? "" : "熊掌 · " + snapshot.window.date + (provider.stale ? "（缓存/过期）" : "") + "：弹幕人数 " + count(snapshot.chatUv) + "，付费人数 " + count(snapshot.paidUv) + "，付费礼物流水 " + (snapshot.paidGiftValueYuan === null ? "—" : "¥" + snapshot.paidGiftValueYuan.toFixed(2)) + "，贵宾峰值 " + count(snapshot.vipPeak) + "。本页获取于 " + new Date(snapshot.fetchedAt).toLocaleTimeString());
         this.setText("storage-status", [this.settingsError, this.history.error].filter(Boolean).join("；"));
     }
 
@@ -229,6 +235,8 @@ class ExAudienceStatsController {
         this.provider.configure(false, this.model.roomId);
         window.removeEventListener("storage", this.onStorage);
         void this.history.flush();
+        void this.sink.flush();
+        this.realRow.destroy();
         if (this.root) this.root.remove();
         if (this.dialog) this.dialog.remove();
     }

@@ -1,4 +1,4 @@
-// 默认关闭；仅使用站点公开网页的聚合快照，不携带斗鱼 Cookie。
+// 默认启用，尊重用户手动关闭；第三方聚合快照可能过期/不全，不携带斗鱼 Cookie。
 function audienceStatsRequestSnapshot(roomId) {
     let request;
     let settled = false;
