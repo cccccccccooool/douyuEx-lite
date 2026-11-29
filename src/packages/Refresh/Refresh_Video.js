@@ -1,4 +1,5 @@
 let video_num = 0;
+const refreshVideoFullscreenGiftBarOriginalDisplay = new WeakMap();
 function initPkg_Refresh_Video() {
     let timer = setInterval(() => {
         const controlbar = getValidDom([".right-e7ea5d", ".right-17e251"]);
@@ -54,7 +55,10 @@ function initPkg_Refresh_Video_Func() {
                 changeToolBarZIndex();
             }
         }
+        refresh_Video_applyFullscreenGiftBar();
     });
+    document.addEventListener("fullscreenchange", refresh_Video_applyFullscreenGiftBar);
+    document.addEventListener("webkitfullscreenchange", refresh_Video_applyFullscreenGiftBar);
 
 
     function changeToolBarZIndex() {
@@ -77,6 +81,7 @@ function initPkg_Refresh_Video_Func() {
         }
         const isBeta = !!document.getElementsByClassName("live-next-body")[0];
         if (isBeta) dom_player_toolbar.parentElement.style = "z-index:20";
+        refresh_Video_applyFullscreenGiftBar();
     }
 
     let dom = getValidDom([".layout-Player-video", ".stream__T55I3"]);
@@ -185,6 +190,7 @@ function initPkg_Refresh_Video_Func() {
             }
             refresh_Video_setStyle();
         }
+        refresh_Video_applyFullscreenGiftBar();
         changeToolBarZIndex();
         saveData_Refresh();
         resizeWindow();
@@ -216,6 +222,44 @@ function updateRefreshSwitchUI(isSimpleMode) {
     }
 }
 
+function refresh_Video_applyFullscreenGiftBar() {
+    const dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
+    const isHidden = !!dom_toolbar && dom_toolbar.style.visibility === "hidden";
+    let giftBar;
+    try {
+        giftBar = document.evaluate(
+            "/html/body/main/div[2]/div[2]/div[4]/div[2]/div[1]/div/div[3]/div/div/div[1]/div[2]",
+            document,
+            null,
+            XPathResult.FIRST_ORDERED_NODE_TYPE,
+            null
+        ).singleNodeValue;
+    } catch (error) {
+        return;
+    }
+    if (!giftBar) return;
+
+    const originalDisplay = refreshVideoFullscreenGiftBarOriginalDisplay.get(giftBar);
+    if (isHidden) {
+        if (!originalDisplay) {
+            refreshVideoFullscreenGiftBarOriginalDisplay.set(giftBar, {
+                value: giftBar.style.getPropertyValue("display"),
+                priority: giftBar.style.getPropertyPriority("display"),
+            });
+        }
+        if (giftBar.style.getPropertyValue("display") !== "none" || giftBar.style.getPropertyPriority("display") !== "important") {
+            giftBar.style.setProperty("display", "none", "important");
+        }
+    } else if (originalDisplay) {
+        if (originalDisplay.value) {
+            giftBar.style.setProperty("display", originalDisplay.value, originalDisplay.priority);
+        } else {
+            giftBar.style.removeProperty("display");
+        }
+        refreshVideoFullscreenGiftBarOriginalDisplay.delete(giftBar);
+    }
+}
+
 function refresh_Video_getStatus() {
     let dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
     if (dom_toolbar.style.visibility == "hidden") {
@@ -239,6 +283,7 @@ function initPkg_Refresh_Video_Set() {
             let dom_refresh3 = document.getElementById("refresh-video3");
             let dom_player_toolbar = document.getElementById("js-player-toolbar");
             dom_toolbar.style.visibility = "hidden";
+            refresh_Video_applyFullscreenGiftBar();
             dom_video.style = "bottom:0;z-index:25";
             dom_player_toolbar.style = "z-index:30";
             let ret = localStorage.getItem("ExSave_FullScreen");

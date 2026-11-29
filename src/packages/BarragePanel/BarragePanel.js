@@ -49,7 +49,6 @@ function setBarragePanelCallBack() {
                             id = userNameDom[0].innerText;
                             setUserFansMedal(userNameDom[0], id);
                             setReplyBarrageButton(barragePanelButton);
-                            setSearchBarrageButton(barragePanelButton);
                             setBarragePanelButtonSplit(barragePanelButton);
                             setBarrgePanelFunc(barragePanelButton, id);
                         }
@@ -71,7 +70,6 @@ function setBarragePanelCallBack() {
                         id = userNameDom[0].innerText;
                         setUserFansMedal(userNameDom[0], id);
                         setReplyBarrageButton(barragePanelButton);
-                        setSearchBarrageButton(barragePanelButton);
                         setBarragePanelButtonSplit(barragePanelButton);
                         setBarrgePanelFunc(barragePanelButton, id);
                     }
