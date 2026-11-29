@@ -810,6 +810,10 @@ function PictureInPictureControl_suppressNativeTooltip(btn) {
 }
 
 function PictureInPictureControl_launchNative() {
+    if (typeof StreamSwitcher_hasSession === "function" && StreamSwitcher_hasSession()) {
+        StreamSwitcher_message("画中画暂未适配自定义流，请先恢复斗鱼原直播。", true);
+        return;
+    }
     const btn = pipNativeTriggerBtn || PictureInPictureControl_findNativePipButton();
     if (btn) {
         btn.click();
@@ -826,6 +830,10 @@ function PictureInPictureControl_launchNative() {
 }
 
 function PictureInPictureControl_launchEnhanced() {
+    if (typeof StreamSwitcher_hasSession === "function" && StreamSwitcher_hasSession()) {
+        StreamSwitcher_message("画中画暂未适配自定义流，请先恢复斗鱼原直播。", true);
+        return;
+    }
     const video = document.getElementById("__video2");
     if (!video) {
         showMessage("【画中画增强】当前直播间不支持画中画增强功能", "error");

@@ -212,13 +212,16 @@ function initPkg_VideoTools_Filter_Func() {
         liveVideoNode.style.filter = `${ currentBrightness } ${ currentContrast } ${ currentSaturate }`;
     });
 
-    document.getElementById("filter__reset").addEventListener("click", () => {
+    const resetMenuItem = document.getElementById("filter__reset");
+    if (resetMenuItem) resetMenuItem.addEventListener("click", () => {
         resetVideoFilter();
     });
-    document.getElementById("filter__reset2").addEventListener("click", () => {
+    const resetPanelItem = document.getElementById("filter__reset2");
+    if (resetPanelItem) resetPanelItem.addEventListener("click", () => {
         resetVideoFilter();
     });
-    document.getElementById("filter__mirror").addEventListener("click", () => {
+    const mirrorMenuItem = document.getElementById("filter__mirror");
+    if (mirrorMenuItem) mirrorMenuItem.addEventListener("click", () => {
         if (!isMirror) {
             isMirror = true;
             transformCss.rotateY = "rotateY(180deg)";
@@ -230,7 +233,8 @@ function initPkg_VideoTools_Filter_Func() {
         liveVideoNode.parentNode.style.transform = transformCss.rotateY + " " + transformCss.rotate + " " + transformCss.scale;
     });
 
-    document.getElementById("filter__rotate").addEventListener("click", () => {
+    const rotateMenuItem = document.getElementById("filter__rotate");
+    if (rotateMenuItem) rotateMenuItem.addEventListener("click", () => {
         rotateAngle += 90;
         transformCss.rotate = `rotate(${String(rotateAngle)}deg)`;
         liveVideoNode.parentNode.style.transition = "all .5s";
@@ -315,7 +319,8 @@ function initPkg_VideoTools_Filter_Func() {
         }
     }
 
-    document.getElementById("filter__panorama").addEventListener("click", () => {
+    const panoramaMenuItem = document.getElementById("filter__panorama");
+    if (panoramaMenuItem) panoramaMenuItem.addEventListener("click", () => {
         let tmp = document.getElementById("ex-panorama");
         if (tmp) {
             tmp.remove();

@@ -22,10 +22,12 @@ function VideoSpeed_insertIcon() {
     `;
 
     let b = document.getElementsByClassName("menu-da2a9e")[0];
+    if (!b) return;
     b.insertBefore(a, b.childNodes[1]);
 }
 
 function initPkg_VideoTools_VideoSpeed_Func() {
+    if (!document.getElementById("videospeed__2.0")) return;
     document.getElementById("videospeed__2.0").addEventListener("click", () => {
         liveVideoNode.playbackRate = 2;
     });

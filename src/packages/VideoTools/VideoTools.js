@@ -7,7 +7,8 @@ function initPkg_VideoTools() {
         if (controlbar) {
             clearInterval(timer);
             liveVideoNode = document.querySelector(".layout-Player-videoEntity video");
-            document.getElementsByClassName("disable-23f484")[0].innerHTML = `DouyuEx_${curVersion}`;
+            const brandNode = document.getElementsByClassName("disable-23f484")[0];
+            if (brandNode) brandNode.innerHTML = `DouyuEx_${curVersion}`;
             initPkg_VideoTools_Module();
             initPkg_VideoTools_Func();
         }
@@ -21,6 +22,7 @@ function initPkg_VideoTools() {
 function initPkg_VideoTools_Module() {
     // 添加模块
     initPkg_VideoTools_VideoToolbarMenu();
+    initPkg_VideoTools_StreamSwitcher();
     initPkg_VideoTools_Joysound();
     initPkg_VideoTools_VideoSpeed();
     initPkg_VideoTools_Cinema();
@@ -30,6 +32,8 @@ function initPkg_VideoTools_Module() {
     initPkg_VideoTools_Camera();
     initPkg_VideoTools_VideoZoom();
     initPkg_PictureInPictureControl();
+    // Re-scan after the toolbar/PiP integration is mounted without creating another media source.
+    if (typeof StreamSwitcher_attachVideoTools === "function") StreamSwitcher_attachVideoTools();
 }
 
 function initPkg_VideoTools_Func() {
@@ -42,13 +46,15 @@ function initPkg_VideoTools_Func() {
     };
     document.getElementById("js-player-toolbar").addEventListener("mouseover", hideFilterOnLeave);
     document.getElementById("js-player-asideMain").addEventListener("mouseover", hideFilterOnLeave);
-    getValidDom([".inputView-2a65aa", ".inputView-620ab7"]).addEventListener("focus", () => {
-        isInput = true;
-    });
-    
-    getValidDom([".inputView-2a65aa", ".inputView-620ab7"]).addEventListener("blur", () => {
-        isInput = false;
-    });
+    const inputView = getValidDom([".inputView-2a65aa", ".inputView-620ab7"]);
+    if (inputView) {
+        inputView.addEventListener("focus", () => {
+            isInput = true;
+        });
+        inputView.addEventListener("blur", () => {
+            isInput = false;
+        });
+    }
     let m = new DomHook(".app-f0f9c7", false, (m) => {
         if (m.length > 0) {
             if (m[0].addedNodes.length > 0) {

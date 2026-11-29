@@ -20,11 +20,13 @@ function VideoSync_insertIcon() {
     } else {
         a.style.marginLeft = "8px";
         b = getValidDom([".left-bfab3b"]);
+        if (!b) return;
         b.insertBefore(a, b.childNodes[2]);
     }
 }
 
 function initPkg_VideoTools_VideoSync_Func() {
+    if (!document.getElementById("ex-videosync")) return;
     document.getElementById("ex-videosync").addEventListener("click", () => {
         setVideoSync();
     })

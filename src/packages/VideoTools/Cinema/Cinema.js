@@ -37,10 +37,12 @@ function Cinema_insertIcon() {
     `;
 
     let b = document.getElementsByClassName("menu-da2a9e")[0];
+    if (!b) return;
     b.insertBefore(a, b.childNodes[1]);
 }
 
 function initPkg_VideoTools_Cinema_Func() {
+    if (!document.getElementById("cinema__default")) return;
     document.getElementById("cinema__default").addEventListener("click", () => {
         StyleHook_remove("Ex_Style_Cinema");
     });
