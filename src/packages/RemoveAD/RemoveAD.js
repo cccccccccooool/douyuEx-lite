@@ -17,7 +17,7 @@ function removeAD() {
     .danmuAuthor-3d7b4a, .danmuContent-25f266{overflow: initial}
     .BattleShipTips{display:none !important;}
     .LastLiveTime,.recommendView-3e8b62{display:none !important;}
-    .TurntableLottery-actTips{display:none !important;}
+    [class^="Turntable"][class$="-actTips"]{display:none !important;}
     .feedback-e27241{display:none !important;}
     .FansMedalEnter-maxFlag{display:none !important;}
     .Header-follow-listBox{max-height:640px !important;}

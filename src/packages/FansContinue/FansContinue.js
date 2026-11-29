@@ -119,3 +119,21 @@ async function sendGift_bag(gid, count, rid) {
   });
   return await res.json();
 }
+
+
+// 一键续牌仍需要查询背包道具，保留原共用请求。
+function getBagGifts(room_id, callback) {
+    // 获取背包内所有礼物信息(json)，传给回调函数
+    fetch('https://www.douyu.com/japi/prop/backpack/web/v5?rid=' + room_id, {
+        method: 'GET',
+        mode: 'no-cors',
+        credentials: 'include',
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+    }).then(result => {
+        return result.json();
+    }).then(ret => {
+        callback(ret);
+    }).catch(err => {
+        console.log("请求失败!", err)
+    })
+}

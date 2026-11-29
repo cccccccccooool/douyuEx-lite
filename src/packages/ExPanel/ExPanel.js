@@ -27,6 +27,7 @@ function ExPanel_getGiftBarAnchor() {
 }
 
 function ExPanel_isGiftBarHidden() {
+    if (typeof refresh_Video_getStatus === "function") return refresh_Video_getStatus();
     const row = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
     return !!(row && row.style.visibility === "hidden");
 }

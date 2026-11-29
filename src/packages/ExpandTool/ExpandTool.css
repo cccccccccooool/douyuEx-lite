@@ -21,7 +21,7 @@
 	align-items: flex-start;
 }
 
-.extool > div:not(.ex_giftAnimation):not(.extool__close) {
+.extool > div:not(.extool__close) {
 	background: rgba(255,255,255,0.82);
 	border: 1px solid rgba(0,0,0,0.10);
 	border-radius: 10px;
@@ -58,28 +58,16 @@
 	background: rgba(0,0,0,0.10);
 }
 
-.extool__treasure,
-.extool__sendgift {
-	flex: 1 1 720px;
-}
 .extool__autofish {
 	flex: 1 1 520px;
 }
-.extool__redpacket_room,
-.extool__gold,
-.extool__clearbag,
 .extool__tabswitch,
 .extool__p2p,
 .extool__fullscreen {
 	flex: 1 1 260px;
 }
 
-.extool__treasure::before,
-.extool__sendgift::before,
 .extool__autofish::before,
-.extool__redpacket_room::before,
-.extool__gold::before,
-.extool__clearbag::before,
 .extool__tabswitch::before,
 .extool__p2p::before,
 .extool__fullscreen::before {
@@ -94,12 +82,7 @@
 	margin-bottom: 2px;
 	border-bottom: 1px dashed rgba(0,0,0,0.12);
 }
-.extool__treasure::before { content: "宝箱"; }
-.extool__sendgift::before { content: "送礼"; }
 .extool__autofish::before { content: "钓鱼"; }
-.extool__redpacket_room::before { content: "礼物红包"; }
-.extool__gold::before { content: "幻神/礼物"; }
-.extool__clearbag::before { content: "背包"; }
 .extool__tabswitch::before { content: "标签/切换"; }
 .extool__p2p::before { content: "网络"; }
 .extool__fullscreen::before { content: "播放器"; }
@@ -156,14 +139,8 @@
 	right: 0;
 	bottom: 0;
 }
-.extool__bsize,.extool__sendgift {
+.extool__bsize {
 	margin-bottom: 5px;
 }
 /* 卡片内部已改为 flex，这里不再强制 inline-block */
-.ex_giftAnimation {
-	width: 100%;
-	height: 100%;
-	position: absolute;
-	z-index: 50;
-	pointer-events: none;
-}
+
