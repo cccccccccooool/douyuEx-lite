@@ -156,18 +156,6 @@ function setBarragePanelButtonSplit(dom) {
     dom.appendChild(a);
 }
 
-function setSearchBarrageButton(dom) {
-    if (document.getElementById("barragePanel__search") != null) {
-        return;
-    }
-    let a = document.createElement("div");
-    a.className = "button-7e1395";
-    a.innerText = "查弹幕";
-    a.id = "barragePanel__search";
-    a.style = "z-index:5";
-    dom.appendChild(a);
-}
-
 function setReplyBarrageButton(dom) {
     if (document.getElementById("barragePanel__reply") != null) {
         return;
@@ -192,79 +180,6 @@ function setBarrgePanelFunc(parentDom, id) {
         }
         chatDom.focus();
     };
-
-    document.getElementById("barragePanel__search").onclick = async () => {
-        let uid = await getUserUid(id);
-        if (uid !== "") {
-            openPage(`https://www.doseeing.com/data/fan/${uid}?type=chat&dt=0`, true);
-        }
-    };
-}
-
-function insertBarragePanel_SearchBarrage_Dom(parentDom) {
-    let pMarginLeft = parseInt(parentDom.style.marginLeft);
-    let newMarginLeft = "-237px";
-    if (pMarginLeft > 237) {
-        newMarginLeft = "-237px";
-    } else {
-        newMarginLeft = "237px";
-    }
-    
-    let a = document.createElement("div");
-    a.className = "barragePanel__funcPanel";
-    a.style = `margin-left:${newMarginLeft}`;
-    a.innerHTML = `
-    <ul class="layui-timeline" id="barragePanel__searchPanel">
-        
-    </ul>
-    `;
-
-    parentDom.insertBefore(a, parentDom.childNodes[0]);
-}
-
-
-function getUserRecentBarrage(name) {
-    return new Promise(resolve => {
-        GM_xmlhttpRequest({
-            method: "GET",
-            url: "http://dyapi.fz996.com/api/Wx/GetDataBarrage?keyword=" + name,
-            responseType: "json",
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded'
-            },
-            onload: function(response) {
-                let ret = response.response;
-                resolve(ret);
-            }
-        });
-    });
-}
-
-function getUserUid(name) {
-    return new Promise(resolve => {
-        GM_xmlhttpRequest({
-            method: "GET",
-            url: "https://www.doseeing.com/api/suggest_all?type=room&nickname=" + encodeURIComponent(name),
-            responseType: "json",
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded'
-            },
-            onload: function(response) {
-                let ret = response.response;
-                let success = true;
-                if (!ret.suggest) success = false;
-                if (!ret.suggest.fan) success = false;
-                if (ret.suggest.fan.length === 0) success = false;
-                if (ret.suggest.fan[0].nickname !== name) success = false;
-                if (success) {
-                    resolve(ret.suggest.fan[0].user_id);
-                } else {
-                    resolve("");
-                    return;
-                }
-            }
-        });
-    });
 }
 
 

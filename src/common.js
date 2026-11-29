@@ -176,17 +176,6 @@ function openPage(url, b=true) {
 	});
 }
 
-function closePage() {
-	if (navigator.userAgent.indexOf("Firefox") != -1 || navigator.userAgent.indexOf("Chrome") != -1) {
-		window.location.href = "about:blank";
-		window.close();
-	} else {
-		window.opener = null;
-		window.open("", "_self");
-		window.close();
-	}
-}
-
 function getQueryString(name) {
 	let reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
 	if (window.location.hash.indexOf("?") < 0) {

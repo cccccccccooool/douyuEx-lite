@@ -34,15 +34,7 @@
 // @grant        unsafeWindow
 // @connect      douyucdn.cn
 // @connect      douyu.com
-// @connect      qq.com
-// @connect      bilibili.com
-// @connect      huya.com
-// @connect      shadiao.app
-// @connect      shadiao.pro
-// @connect      fz996.com
-// @connect      toubang.tv
 // @connect      doseeing.com
-// @antifeature  tracking
 // ==/UserScript==
 function init() {
   initPkg_Shield_RemoveRepeatedDanmaku_ScriptHook();
@@ -56,7 +48,6 @@ function init() {
   initHighestVideoQuality();
   initPkg_NoLogin();
   removeAD();
-  initPkg_Statistics();
   initPkg_Console();
   initPkg_Reset();
   initPkg_FollowList();
@@ -71,8 +62,6 @@ function initPkg() {
   initPkg_Shield();
   initPkg_BagInfo();
   initPkg_AutoAnchorStar();
-  initPkg_Fkbuff();
-  initPkg_Monitor();
   initPkg_Lottery();
   initPkg_PopupPlayer();
   initPkg_LiveTool();
