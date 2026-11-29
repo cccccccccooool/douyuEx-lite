@@ -5,19 +5,14 @@ function initRouter(href) {
     // }
 
     // 路由转发
-    if (String(href).indexOf("getFansBadgeList") !== -1) {
-        // 粉丝牌
-        initRouter_FansBadgeList();
+    if (String(href).indexOf("exid=chun") !== -1) {
+        // 主站
+        initRouter_DouyuRoom_Popup();
     } else {
-        if (String(href).indexOf("exid=chun") !== -1) {
-            // 主站
-            initRouter_DouyuRoom_Popup();
-        } else {
-            if (String(href).indexOf("template/") !== -1 || String(href).indexOf("h5/") !== -1) {
-                return;
-            }
-            initRouter_DouyuRoom_Main();
+        if (String(href).indexOf("template/") !== -1 || String(href).indexOf("h5/") !== -1) {
+            return;
         }
+        initRouter_DouyuRoom_Main();
     }
 }
 
@@ -63,7 +58,3 @@ function initPkgSpecial() {
 // function initRouter_Novel() {
 //     startWatchNovel();
 // }
-
-function initRouter_FansBadgeList() {
-    initPkg_FansBadgeList();
-}

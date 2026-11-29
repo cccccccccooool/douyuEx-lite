@@ -18,7 +18,6 @@ function initPkg_LiveTool_HandleFunc() {
 		initPkg_LiveTool_Vote_Handle(ret); // 投票
 		initPkg_LiveTool_BarrageSpeed_Handle(ret); // 弹幕时速
 		initPkg_LiveTool_BarrageSendCheck_Handle(ret); // 检查弹幕是否发送成功
-		initPkg_RealAudience_Handle(ret); // noble 贵宾数
 	});
 }
 

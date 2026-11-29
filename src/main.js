@@ -18,8 +18,6 @@
 // @match			*://*.douyu.com/9*
 // @match			*://*.douyu.com/beta/*
 // @match			*://*.douyu.com/topic/*
-// @match        *://www.douyu.com/member/cp/getFansBadgeList
-// @require      https://registry.npmmirror.com/flv.js/1.6.2/files/dist/flv.min.js
 // @require      https://fastly.jsdelivr.net/npm/svgaplayerweb@2.3.1/build/svga.min.js
 // @require      https://registry.npmmirror.com/gif.js/0.2.0/files/dist/gif.js
 // @require      https://registry.npmmirror.com/three/0.80.0/files/build/three.min.js
@@ -49,20 +47,16 @@ function init() {
   initPkg_NoLogin();
   removeAD();
   initPkg_Reset();
-  initPkg_FollowList();
 }
 function initPkg() {
   initPkg_DanmakuTail();
   initPkg_Night();
   initPkg_ExIcon();
   initPkg_ExPanel();
-  initPkg_RealAudience();
   initPkg_RemoveAD();
   initPkg_Shield();
-  initPkg_BagInfo();
   initPkg_AutoAnchorStar();
   initPkg_Lottery();
-  initPkg_PopupPlayer();
   initPkg_LiveTool();
   initPkg_VideoTools();
   initPkg_ExpandTool();
@@ -75,8 +69,6 @@ function initPkg() {
   initPkg_WeeklyPanel();
   initPkg_DanmakuCollect();
   initPkg_ChangeDanmakuLengthLimit();
-  initPkg_CheckAnchorPocket();
-  initPkg_LastLiveTime();
   initPkg_VolumeMouseScrolling();
 }
 function initPkg_Timer() {
