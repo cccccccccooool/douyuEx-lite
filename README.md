@@ -1,71 +1,65 @@
-<p align="center">
-    <a href="https://github.com/qianjiachun/douyuEx">
-        <img src="https://s4.ax1x.com/2021/12/23/TGMxk8.png" width="150" height="150"/>
-    </a>
-    <h3 align="center">DouyuEx</h3>
-    <br>
-    <p align="center">
-        <a href="https://github.com/qianjiachun/douyuEx"><img src="https://img.shields.io/github/languages/code-size/qianjiachun/douyuEx?color=blueviolet"></a>
-        <a href="https://github.com/qianjiachun/douyuEx"><img src="https://img.shields.io/github/stars/qianjiachun/douyuEx?color=green"></a>
-        <a href="https://github.com/qianjiachun/douyuEx"><img src="https://img.shields.io/github/commit-activity/m/qianjiachun/douyuEx?color=9cf"></a>
-        <a href="https://github.com/qianjiachun/douyuEx"><img src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-    </p>
-    <p align="center">
-       Powerful Plugin For DouyuWeb<br>
-    </p>
-</p>
-
-> `DouyuEx` 是基于 `原生JavaScript` 开发的 `TamperMonkey` 插件，用于增强斗鱼Web端体验。`DouyuEx` 集合斗鱼全端的特色功能，增强原生网页，复杂的操作一键完成，给用户沉浸式的直播体验。代码**开源**，功能**实用**，交互**友好**，不过度改变网页本来的结构，所有功能都在用户可控范围之内。
-
-## DouyuEx-斗鱼直播间增强插件
-
-## 🌐 官方网站
-
-[https://www.douyuex.com/](https://www.douyuex.com/)
+# DouyuEx（个人维护分支）
 
 
-### 🎯 目标
-1. 旨在扩展增强原版功能，优化用户体验
-2. 安全，不做用户可控范围外的功能
-3. 纯粹，不过分影响本来的网页功能
-4. 不污染页面的结构
-5. 使用简单，架构轻量，功能实用，交互友好
-6. 集合移动端、客户端、web端特色功能
-7. 原生代码，开发架构易扩展，易维护
+> 本项目基于 [qianjiachun/douyuEx](https://github.com/qianjiachun/douyuEx)（作者：小淳）二次开发。原仓库已宣布不在维护，本人出于个人使用和学习的需要，在此基础上做简单维护并上传，供同好交流参考。与原作者无关，原项目版权归原作者所有。
 
-### 📦 安装
-1. [安装油猴脚本](https://www.crx4chrome.com/crx/1429/)，选择【Download crx file from crx4chrome】，将下载后的文件拖入浏览器进行安装，此步有问题的可以百度
-2. 点击上方的安装脚本，安装本插件，若出现缺少";"的提示框，无视即可
-3. 安装后，在礼物栏下方/鱼丸鱼翅左方会出现一个精灵球图标，点击显示功能条
-- 插件基于TamperMonkey V4.10开发，若插件有无法使用的情况，请尝试[升级油猴版本](https://www.crx4chrome.com/crx/1429/)
-- 若出现提示是否允许跨域访问的页面，一律选择**始终允许**即可
+## 这是什么
 
-### 🚀 声明
-- 本插件是本人课余兴趣开发，代码质量请勿吐槽
-- 代码可供互联网的同好们参考研究，**引用请注明出处**
-- 喜欢本插件的用户不妨点一下收藏或推荐给朋友，有建议或BUG请提交在greasyfork或github
-- 本插件仅为提高日常观看体验，不做薅羊毛/恶性竞争等功能
-- 作者：小淳 / QQ：189964430 / 交流Q群：977387881
+斗鱼直播间的油猴（TamperMonkey / Violentmonkey）增强脚本，原生 JavaScript 编写。本分支的定位是**减法**：在保留日常最常用功能的前提下，砍掉大量用不上、维护成本高的功能，让代码更轻、出错更少。
 
-### 💎功能
-[功能介绍](https://html.douyuex.com/introduction/)
+## 与原版的不同
 
---------------------------------------------------
+从原版的 `release: 2026.06.03.01` 之后开始，本分支的代码基本由本人重写和裁剪，主要变化：
 
-## 📕更新内容
-[更新内容](https://html.douyuex.com/update/)
+**删除的功能**
 
---------------------------------------------------
+- 鱼吧、车队 IM、视频站相关功能
+- 跨平台解析（B 站 / 虎牙）与真实直播流地址链
+- 数据展示五件套（真实人数、背包信息、主播口袋、上次开播、粉丝牌列表）与同屏播放
+- 账号多开、脚本自动更新、弹幕循环发送、图片弹幕
+- 禁言、自动谢礼物、月消费统计、房间 VIP 到期提醒
+- 第三方服务入口（百度统计、Monitor、Fkbuff 等）
+- 送礼、背包、幻神、礼物红包、宝箱、全站抽奖
 
-## ⚙如何维护与编译
-[项目地址](https://github.com/qianjiachun/douyuEx)
+**改造与新增**
 
-1. 在`./src`下修改代码
-2. `npm run build`
-3. 把`./dist/douyuex.js`的代码复制到tampermonkey中去
+- 房间统计：保留本地弹幕统计，熊掌今日数据复用原「真实人数」那一栏的框位，默认启用、可关闭
+- 视频流替换（拼接）：只替换可见视频画面，音频与弹幕按独立时间线对齐；（合成高清大猪头！）
+- 礼物栏支持窗口模式下隐藏，可恢复
+- 修复斗鱼改版后视频工具入口不显示的问题
 
+## 安装
 
+1. 在浏览器中安装 Tampermonkey 或 Violentmonkey
+2. 打开 `dist/douyuex.user.js`，把内容整体复制进脚本管理器的新建脚本并保存，或直接把文件拖进管理器
+3. 打开任意斗鱼直播间（数字房间号或 `/beta/` 页面），脚本按 `@match` 自动生效
+4. 页面控制栏会出现 DouyuEx 的工具入口，鼠标悬停后可见各功能
 
-> [如何编译与维护（已过期）](https://qianjiachun.github.io/DouyuEx/compile)
+升级时直接覆盖同名脚本即可。用户脚本管理器需要联网加载 `@require` 引用的第三方库。
 
---------------------------------------------------
+## 编译
+
+```bash
+npm install
+npm run build
+```
+
+产物在 `dist/`：
+
+- `douyuex.user.js`：油猴脚本（带 UserScript 头，安装用这个）
+- `douyuex.js`：不带头的 bundle
+- `douyuex_version.txt`：版本号
+- `THIRD-PARTY-NOTICES.txt`：第三方许可
+
+`vendor/` 是编译输入（hls.js / mpegts.js），构建时会内联进产物，不能删。
+
+## 声明
+
+- 本项目仅供个人使用、学习交流，不用于任何商业用途
+- 原项目版权归原作者小淳所有，引用或转载请注明原出处
+- 斗鱼页面结构经常变动，功能失效属正常现象；欢迎提 issue 或自行修改
+- 不做薅羊毛、恶性竞争或违反平台规则的功能
+
+## 致谢
+
+原作者 小淳 及 douyuEx 的各位贡献者。
