@@ -228,7 +228,7 @@ function refresh_Video_applyFullscreenGiftBar() {
     let giftBar;
     try {
         giftBar = document.evaluate(
-            "/html/body/main/div[2]/div[2]/div[4]/div[2]/div[1]/div/div[3]/div/div/div[1]/div[2]",
+            "/html/body/main/div[2]/div[2]/div[4]/div[2]/div[1]/div/div[3]/div/div",
             document,
             null,
             XPathResult.FIRST_ORDERED_NODE_TYPE,
@@ -238,6 +238,7 @@ function refresh_Video_applyFullscreenGiftBar() {
         return;
     }
     if (!giftBar) return;
+    let styleChanged = false;
 
     const originalDisplay = refreshVideoFullscreenGiftBarOriginalDisplay.get(giftBar);
     if (isHidden) {
@@ -249,6 +250,7 @@ function refresh_Video_applyFullscreenGiftBar() {
         }
         if (giftBar.style.getPropertyValue("display") !== "none" || giftBar.style.getPropertyPriority("display") !== "important") {
             giftBar.style.setProperty("display", "none", "important");
+            styleChanged = true;
         }
     } else if (originalDisplay) {
         if (originalDisplay.value) {
@@ -257,7 +259,9 @@ function refresh_Video_applyFullscreenGiftBar() {
             giftBar.style.removeProperty("display");
         }
         refreshVideoFullscreenGiftBarOriginalDisplay.delete(giftBar);
+        styleChanged = true;
     }
+    if (styleChanged) resizeWindow();
 }
 
 function refresh_Video_getStatus() {
