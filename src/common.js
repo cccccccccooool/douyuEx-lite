@@ -324,10 +324,6 @@ function showExRightPanel(name) {
 			className: "extool",
 		},
 		{
-			name: "直播间工具",
-			className: "livetool",
-		},
-		{
 			name: "全站抽奖信息",
 			className: "exlottery"
 		},

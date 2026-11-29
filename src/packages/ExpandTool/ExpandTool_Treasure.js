@@ -1,5 +1,6 @@
 var isGetTreasure = false;
 function initPkg_ExpandTool_Treasure() {
+    initPkg_LiveTool_Treasure(); // 抢宝箱执行层（极验容器与WS处理），原挂载于直播间工具面板
     ExpandTool_Treasure_insertDom();
     ExpandTool_Treasure_insertFunc();
     ExpandTool_Treasure_Set();

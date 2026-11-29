@@ -41,8 +41,8 @@ function LiveTool_Vote_insertDom() {
         </div>
     `;
     a.innerHTML = cell + panel;
-    
-    let b = document.getElementsByClassName("livetool")[0];
+
+    let b = document.getElementsByClassName("extool")[0];
     b.insertBefore(a, b.childNodes[0]);
 }
 
@@ -92,18 +92,6 @@ function LiveTool_Vote_insertFunc() {
         let a = document.getElementsByClassName("vote__panel")[0];
 		if (a.style.display != "block") {
             a.style.display = "block";
-            if (document.getElementsByClassName("mute__panel")[0].style.display == "block") {
-                document.getElementsByClassName("mute__panel")[0].style.display = "none";
-            }
-            if (document.getElementsByClassName("enter__panel")[0].style.display == "block") {
-				document.getElementsByClassName("enter__panel")[0].style.display = "none";
-            }
-            if (document.getElementsByClassName("gift__panel")[0].style.display == "block") {
-				document.getElementsByClassName("gift__panel")[0].style.display = "none";
-            }
-            if (document.getElementsByClassName("reply__panel")[0].style.display == "block") {
-				document.getElementsByClassName("reply__panel")[0].style.display = "none";
-            }
 		} else {
 			a.style.display = "none";
 		}
@@ -166,7 +154,7 @@ function LiveTool_Vote_insertFunc() {
 }
 
 function initPkg_Vote_Set() {
-    document.getElementById("vote__switch").checked = isReplyOn;
+    document.getElementById("vote__switch").checked = false;
 	// 设置初始化
 	let ret = localStorage.getItem("ExSave_Vote");
 	
